@@ -1,62 +1,71 @@
-var rocket = document.querySelector('#rocket');
-var manJump = document.querySelector('#man-jump');
-var moon = document.querySelector('#Moon');
+(() => {
+  const menuButton = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector("#primary-nav");
 
-function animate() {
-	Velocity(rocket, {
-		top: '20px',
-		rotateZ: '5deg'
-	}, {
-		duration: 7000
-	});
+  if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "Open navigation" : "Close navigation");
+      navigation.classList.toggle("is-open", !isOpen);
+    });
 
-	Velocity(rocket, {
-		rotateZ: '15deg'
-	}, {
-		duration: 7000
-	});
+    navigation.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        navigation.classList.remove("is-open");
+      });
+    });
 
-	Velocity(rocket, {
-		left: '30%',
-		rotateZ: '0deg'
-	}, {
-		duration: 7000
-	});
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation");
+        navigation.classList.remove("is-open");
+      }
+    });
+  }
 
-	Velocity(manJump, {
-		opacity: 1
-	}, {
-		delay: 13000,
-		duration: 1000
-	});
+  const filterButtons = document.querySelectorAll("[data-filter]");
+  const projectCards = document.querySelectorAll(".project-card");
 
-	Velocity(manJump, {
-		top: '350px'
-	}, {
-		queue: false,
-		delay: 17000,
-		duration: 12000
-	});
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+      filterButtons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
 
-	Velocity(moon, {
-		left: '25%'
-	}, {
-		duration: 12000
-	});
-}
+      projectCards.forEach((card) => {
+        const categories = (card.dataset.category || "").split(" ");
+        card.hidden = filter !== "all" && !categories.includes(filter);
+      });
+    });
+  });
 
-animate();
+  const year = document.querySelector("#current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
 
-console.log('Velocity function called');
+  const revealTargets = document.querySelectorAll(
+    ".value-item, .project-card, .timeline-item, .activity-list article, .skill-group, .about-copy"
+  );
 
-const btnPublish = document.querySelector('.publish-btn.news');
-const cardPopUp = document.querySelector('.card-popup');
-const closePop = document.querySelector('.close');
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
 
-btnPublish.addEventListener('click', function () {
-	cardPopUp.classList.add('active');
-});
-
-closePop.addEventListener('click', function () {
-	cardPopUp.classList.remove('active');
-});
+    revealTargets.forEach((target) => {
+      target.classList.add("reveal");
+      observer.observe(target);
+    });
+  }
+})();
