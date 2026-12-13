@@ -200,25 +200,49 @@
   const loadGitHubActivity = async () => {
     if (!githubRepositories && !githubEvents) return;
     try {
-      const [profile, repositories, events] = await Promise.all([
+      const [profileResult, repositoriesResult, eventsResult] = await Promise.allSettled([
         fetchGitHubJson(`/users/${githubUsername}`),
         fetchGitHubJson(`/users/${githubUsername}/repos?sort=updated&per_page=100&type=owner`),
         fetchGitHubJson(`/users/${githubUsername}/events/public?per_page=30`)
       ]);
-      const publicRepositories = repositories.filter((repo) => !repo.private);
-      const stars = publicRepositories.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
-      if (githubStats.repositories) githubStats.repositories.textContent = String(profile.public_repos ?? publicRepositories.length);
-      if (githubStats.stars) githubStats.stars.textContent = String(stars);
-      renderRepositories(publicRepositories);
-      renderEvents(events);
-      if (githubUpdated) githubUpdated.textContent = `Last fetched ${new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit" }).format(new Date())}`;
+
+      const publicRepositories = repositoriesResult.status === "fulfilled"
+        ? repositoriesResult.value.filter((repo) => !repo.private)
+        : [];
+
+      if (githubStats.repositories) {
+        const count = profileResult.status === "fulfilled"
+          ? profileResult.value.public_repos
+          : publicRepositories.length;
+        githubStats.repositories.textContent = String(count ?? publicRepositories.length);
+      }
+
+      if (githubStats.stars) {
+        const stars = publicRepositories.reduce((total, repo) => total + (repo.stargazers_count || 0), 0);
+        githubStats.stars.textContent = String(stars);
+      }
+
+      if (repositoriesResult.status === "fulfilled") {
+        renderRepositories(publicRepositories);
+      } else if (githubRepositories) {
+        githubRepositories.replaceChildren(createElement("p", "github-error", "Public repositories could not be loaded. Open the GitHub profile to browse them."));
+      }
+
+      if (eventsResult.status === "fulfilled") {
+        renderEvents(eventsResult.value);
+      } else if (githubEvents) {
+        githubEvents.replaceChildren(createElement("p", "github-error", "Recent public activity could not be loaded."));
+      }
+
+      const hasData = profileResult.status === "fulfilled" || repositoriesResult.status === "fulfilled" || eventsResult.status === "fulfilled";
+      if (githubUpdated) {
+        githubUpdated.textContent = hasData
+          ? `Last fetched ${new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit" }).format(new Date())}`
+          : "Live data unavailable";
+      }
     } catch (error) {
-      if (githubRepositories) {
-        githubRepositories.replaceChildren(createElement("p", "github-error", "GitHub data is temporarily unavailable. Open the profile to view repositories."));
-      }
-      if (githubEvents) {
-        githubEvents.replaceChildren(createElement("p", "github-error", "Recent activity could not be loaded. The public profile remains available."));
-      }
+      if (githubRepositories) githubRepositories.replaceChildren(createElement("p", "github-error", "GitHub data is temporarily unavailable. Open the profile to view repositories."));
+      if (githubEvents) githubEvents.replaceChildren(createElement("p", "github-error", "Recent activity could not be loaded. The public profile remains available."));
       if (githubUpdated) githubUpdated.textContent = "Live data unavailable";
       console.warn("Unable to load GitHub activity:", error);
     }
