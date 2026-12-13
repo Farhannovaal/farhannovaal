@@ -6,11 +6,11 @@ The site highlights engineering work across backend platforms, industrial IoT, b
 
 ## Live site
 
-https://farhannovaal.github.io/farhannovaal/
+https://farhannovaal.my.id
 
 ## Positioning
 
-**Backend Engineer · Go & Laravel · Distributed Systems · Industrial IoT · AI Engineering**
+**Backend Engineer  · Distributed Systems · Industrial IoT · AI Engineering**
 
 ## Website sections
 
