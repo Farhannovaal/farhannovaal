@@ -6,7 +6,7 @@ The site highlights engineering work across backend platforms, industrial IoT, b
 
 ## Live site
 
-[farhannovaal.vercel.app](https://farhannovaal.vercel.app)
+https://farhannovaal.github.io/farhannovaal/
 
 ## Positioning
 
