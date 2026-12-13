@@ -1,27 +1,53 @@
-### <h1 align="center">Hi there 👋, welcome to my home...</h1>
+# Farhan Noval Hidayat — Portfolio
 
-<h2 align="center">I am Farhan, a fullstack developer,  Nice to meet you :</h2>
+Personal portfolio website for **Farhan Noval Hidayat**, a backend-focused software engineer based in Bandung, Indonesia.
 
-<div align="center" >
-<a href="https://mail.google.com/mail/u/0/?hl=en&tab=wm#inbox?          
-compose=GTvVlcSMTFMtzBTwPNpZgVCVgThdRNdqPCZJBPbpWTKSRPBfdXQMQHhnBWfSWjVGCztlZZBgQLhxG"><img src="https://img.shields.io/badge/Gmail-D14836?style=for-the-badge&logo=gmail&logoColor=white"></a>
-<a href="https://api.whatsapp.com/send?phone=6283179727076"><img src="https://img.shields.io/badge/WhatsApp-25D366?style=for-the-badge&logo=whatsapp&logoColor=white"></a>
-<a href="https://www.instagram.com/farhannovaaal/"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"></a>
-<a href="https://www.linkedin.com/in/farhan-noval-38559a140/"><img src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"></a>
+The site highlights engineering work across backend platforms, industrial IoT, business systems, and applied AI.
 
-<h2 align="center"> It's a language that supports my position </h2>
+## Live site
 
-<div align="center">
-<img src="https://img.shields.io/badge/HTML-239120?style=for-the-badge&logo=html5&logoColor=white">
-<img src="https://img.shields.io/badge/CSS-239120?&style=for-the-badge&logo=css3&logoColor=white">
-<img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black">
-<img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white">
-<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAF">
-<img src="https://img.shields.io/badge/jQuery-0769AD?style=for-the-badge&logo=jquery&logoColor=white">
-<img src="https://img.shields.io/badge/MySQL-00000F?style=for-the-badge&logo=mysql&logoColor=white">
-<img src="https://img.shields.io/badge/Bootstrap-563D7C?style=for-the-badge&logo=bootstrap&logoColor=white">
-<img src="https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white">
-</div>
+[farhannovaal.vercel.app](https://farhannovaal.vercel.app)
 
-<!--
-**Farhannovaal/farhannovaal** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+## Positioning
+
+**Backend Engineer · Go & Laravel · Distributed Systems · Industrial IoT · AI Engineering**
+
+## Website sections
+
+- Hero and professional positioning
+- Engineering value proposition
+- Selected projects and project filters
+- Professional experience and learning journey
+- Current engineering interests
+- Technical skills grouped by discipline
+- About and contact
+
+## Tech
+
+- Semantic HTML
+- Modern CSS (responsive layout, design tokens, reduced-motion support)
+- Vanilla JavaScript (navigation, project filters, progressive reveal)
+- Google Fonts
+
+No build step or JavaScript framework is required. The site can be hosted as a static website.
+
+## Local preview
+
+Run a static server from the repository root, for example:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open [http://localhost:8080](http://localhost:8080).
+
+## Project notes
+
+Some projects shown in the portfolio are private or under active development. Their descriptions communicate the engineering scope without exposing private source code or confidential implementation details.
+
+## Maintenance
+
+- Keep experience dates and responsibilities aligned with the latest résumé.
+- Replace project status labels as projects evolve.
+- Add public demo and repository links only after confirming that they are safe to share.
+- Keep personal contact details current.
