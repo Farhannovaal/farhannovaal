@@ -6,7 +6,7 @@ The site highlights engineering work across backend platforms, industrial IoT, b
 
 ## Live site
 
-https://farhannovaal.my.id
+https://farhannovaal.github.io/farhannovaal/
 
 ## Positioning
 
