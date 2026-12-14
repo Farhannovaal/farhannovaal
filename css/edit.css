@@ -318,3 +318,34 @@ img { display: block; max-width: 100%; }
   .github-panel-heading { align-items: start; }
   .github-panel-mark { white-space: nowrap; }
 }
+
+
+/* Project card actions: one clear primary action per card */
+.project-footer { align-items: center; }
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 13px;
+  border: 1px solid rgba(168, 240, 122, .42);
+  border-radius: 5px;
+  color: #10150d;
+  background: var(--accent);
+  font: 600 9px var(--mono);
+  letter-spacing: .15px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.project-action:hover {
+  border-color: #c3ff9c;
+  background: #c3ff9c;
+  transform: translateY(-1px);
+}
+.project-action span { font-size: 12px; }
+@media (max-width: 420px) {
+  .project-footer { align-items: flex-start; }
+  .project-action { min-height: 32px; padding: 0 10px; }
+}
