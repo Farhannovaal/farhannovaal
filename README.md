@@ -1,53 +1,63 @@
-# Farhan Noval Hidayat — Portfolio
+# Farhan Noval Hidayat — Professional Portfolio
 
-Personal portfolio website for **Farhan Noval Hidayat**, a backend-focused software engineer based in Bandung, Indonesia.
+Personal portfolio website for **Farhan Noval Hidayat**, a Technical Business Analyst and Software Engineer based in Bandung, Indonesia.
 
-The site highlights engineering work across backend platforms, industrial IoT, business systems, and applied AI.
+The portfolio presents 3+ years of experience across enterprise software development, business analysis, system integration, and technical implementation.
+
+## Professional positioning
+
+**Technical Business Analyst & Software Engineer**  
+Enterprise Solutions · Software Development · System Integration
+
+## Core capabilities
+
+- Business and operational requirements analysis
+- Translating business needs into technical solutions
+- Web application and REST API development
+- Backend services and database management
+- Enterprise application and system integration
+- Technical implementation, testing, troubleshooting, and support
+- Collaboration with enterprise clients, cross-functional teams, and external vendors
+
+## Technology
+
+PHP, .NET, JavaScript, TypeScript, React.js, Vue.js, Node.js, Express.js, Golang, Python, SQL, PostgreSQL, MySQL, and related web and integration technologies.
+
+## Website sections
+
+- Professional introduction and value proposition
+- Selected software, enterprise, IoT, and applied AI projects
+- Professional experience
+- Technical skills and business analysis capabilities
+- Public GitHub activity
+- About and contact
 
 ## Live site
 
 https://farhannovaal.github.io/farhannovaal/
 
-## Positioning
-
-**Backend Engineer  · Distributed Systems · Industrial IoT · AI Engineering**
-
-## Website sections
-
-- Hero and professional positioning
-- Engineering value proposition
-- Selected projects and project filters
-- Professional experience and learning journey
-- Current engineering interests
-- Technical skills grouped by discipline
-- About and contact
-
-## Tech
+## Tech stack
 
 - Semantic HTML
 - Modern CSS (responsive layout, design tokens, reduced-motion support)
-- Vanilla JavaScript (navigation, project filters, progressive reveal)
+- Vanilla JavaScript
 - Google Fonts
 
 No build step or JavaScript framework is required. The site can be hosted as a static website.
 
 ## Local preview
 
-Run a static server from the repository root, for example:
+Run a static server from the repository root:
 
 ```bash
 python3 -m http.server 8080
 ```
 
-Then open [http://localhost:8080](http://localhost:8080).
+Then open http://localhost:8080.
 
-## Project notes
+## Maintenance notes
 
-Some projects shown in the portfolio are private or under active development. Their descriptions communicate the engineering scope without exposing private source code or confidential implementation details.
-
-## Maintenance
-
-- Keep experience dates and responsibilities aligned with the latest résumé.
-- Replace project status labels as projects evolve.
-- Add public demo and repository links only after confirming that they are safe to share.
-- Keep personal contact details current.
+- Keep experience dates, responsibilities, and technology claims aligned with the latest résumé and LinkedIn profile.
+- Add public demo and repository links only after confirming they are safe to share.
+- Keep private client and implementation details confidential.
+- Keep contact details and social profile links current.
